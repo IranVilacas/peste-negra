@@ -6,6 +6,23 @@ const path = require("node:path");
 const { PROJECTS, CATEGORIES, filterProjects, stats } = require("../src/projects.js");
 
 test("tem pelo menos 15 projetos", () => assert.ok(PROJECTS.length >= 15));
+test("inclui projetos recentes Lojuna, Santuários de Éter e o próprio site", () => {
+  const names = PROJECTS.map(p => p.name);
+  for (const n of ["Lojuna Marketplace", "Santuários de Éter", "Peste Negra (este site)"])
+    assert.ok(names.includes(n), n);
+});
+test("v2 interativa: matrix, temas, destaque, favoritos e terminal turbinado", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const app = fs.readFileSync(path.join(root, "src/app.js"), "utf8");
+  const css = fs.readFileSync(path.join(root, "src/styles.css"), "utf8");
+  for (const id of ["matrix", "spotlight", "term-chips", "fav-toggle", "view-toggle", "sort", "random-btn", "to-top", "toast", "clock"])
+    assert.ok(html.includes(`id="${id}"`), id);
+  for (const feat of ["peste-theme", "peste-favs", "ArrowUp", "Tab", "aleatorio", "destaque", "tema"])
+    assert.ok(app.includes(feat), feat);
+  for (const theme of ["ciano", "magenta", "ambar"])
+    assert.ok(css.includes(`data-theme="${theme}"`), theme);
+});
 test("todo projeto tem nome, descrição, stack e URL do GitHub de Iran", () => {
   for (const p of PROJECTS) {
     assert.ok(p.name && p.desc.length > 30, p.name);

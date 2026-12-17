@@ -1,80 +1,143 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="verde">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Peste Negra — Portfólio de Iran Vilacas</title>
-<meta name="description" content="Peste Negra, portfólio de Iran Vilacas, Analista de Desenvolvimento Jr.: Java/Spring, C#/.NET, Python, SQL, React, cibersegurança defensiva e games.">
+<meta name="description" content="Peste Negra, portfólio interativo de Iran Vilacas, Analista de Desenvolvimento Jr.: Java/Spring, C#/.NET, Python, SQL, React, cibersegurança defensiva, apps e games.">
+<meta name="theme-color" content="#050807">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050807'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='bold' fill='%2333ff88' text-anchor='middle'%3EP_%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
 <div class="scanlines" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <header class="topbar">
   <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
   <span class="topbar-title">peste-negra@portfolio: ~/projetos</span>
-  <nav>
-    <a href="#projetos">projetos</a><a href="#sobre">sobre</a><a href="#contato">contato</a>
+  <span class="status"><span class="pulse" aria-hidden="true"></span> online · <span id="clock">--:--:--</span></span>
+  <nav aria-label="Navegação principal">
+    <a href="#destaque">destaque</a><a href="#projetos">projetos</a><a href="#sobre">sobre</a><a href="#contato">contato</a>
     <a href="https://github.com/IranVilacas" target="_blank" rel="noopener noreferrer">github ↗</a>
   </nav>
+  <div class="themes" role="group" aria-label="Tema de cor">
+    <button type="button" data-theme-btn="verde" title="Tema verde" aria-label="Tema verde"></button>
+    <button type="button" data-theme-btn="ciano" title="Tema ciano" aria-label="Tema ciano"></button>
+    <button type="button" data-theme-btn="magenta" title="Tema magenta" aria-label="Tema magenta"></button>
+    <button type="button" data-theme-btn="ambar" title="Tema âmbar" aria-label="Tema âmbar"></button>
+  </div>
 </header>
+
 <main>
-  <section class="hero">
-    <p class="prompt">$ whoami</p>
-    <h1>PESTE<span class="accent">_</span>NEGRA</h1>
+  <section class="hero reveal in">
+    <p class="prompt">$ whoami <span class="badge">v2.0 · interativo</span></p>
+    <h1 class="glitch" id="title" data-text="PESTE_NEGRA" title="Clique para um efeito glitch">PESTE<span class="accent">_</span>NEGRA</h1>
     <p class="role">Portfólio de Iran Vilacas · Analista de Desenvolvimento Jr. · Sistemas de Informação</p>
     <p class="typed-line"><span id="typed"></span><span class="cursor">▊</span></p>
     <div class="hero-stats" id="hero-stats"></div>
     <div class="hero-actions">
       <a class="btn primary" href="#projetos">./ver_projetos</a>
+      <button class="btn" id="random-btn" type="button">./projeto_aleatorio 🎲</button>
       <a class="btn" href="https://www.linkedin.com/in/iran-vilacas-0ba99320a/" target="_blank" rel="noopener noreferrer">./linkedin</a>
+    </div>
+    <p class="hint">dica: troque o tema no topo, favorite projetos com ★ e digite <b>help</b> no terminal abaixo.</p>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <section id="destaque" class="reveal" aria-label="Projeto em destaque">
+    <h2><span class="accent">&gt;</span> destaque_da_semana</h2>
+    <div class="spotlight" id="spotlight">
+      <div class="spot-info">
+        <span class="cat" id="spot-cat"></span>
+        <h3 id="spot-name"></h3>
+        <p id="spot-desc"></p>
+        <div class="tags" id="spot-tags"></div>
+        <a class="btn primary" id="spot-link" href="#" target="_blank" rel="noopener noreferrer">abrir projeto ↗</a>
+      </div>
+      <div class="spot-art" aria-hidden="true"><span id="spot-icon">◆</span><span class="spot-ring"></span><span class="spot-ring r2"></span></div>
+      <div class="spot-controls">
+        <button type="button" id="spot-prev" aria-label="Destaque anterior">◀</button>
+        <div class="spot-dots" id="spot-dots" role="group" aria-label="Escolher destaque"></div>
+        <button type="button" id="spot-next" aria-label="Próximo destaque">▶</button>
+      </div>
     </div>
   </section>
 
-  <section class="terminal" aria-label="Terminal interativo">
-    <p class="prompt">$ terminal interativo — digite <b>help</b></p>
-    <div id="term-out" class="term-out"></div>
+  <section class="terminal reveal" aria-label="Terminal interativo">
+    <p class="prompt">$ terminal interativo — digite <b>help</b> <span class="muted">(↑/↓ histórico · Tab completa)</span></p>
+    <div id="term-out" class="term-out" aria-live="polite"></div>
+    <div class="chips" id="term-chips" aria-label="Comandos rápidos"></div>
     <form id="term-form" class="term-form">
       <label for="term-input">peste-negra:~$</label>
       <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="help">
     </form>
   </section>
 
-  <section id="projetos">
+  <section id="projetos" class="reveal">
     <h2><span class="accent">&gt;</span> projetos</h2>
     <div class="controls">
       <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
       <input id="search" type="search" placeholder="buscar projeto, stack..." aria-label="Buscar projeto">
+      <select id="sort" aria-label="Ordenar projetos">
+        <option value="padrao">ordenar: padrão</option>
+        <option value="nome">nome A–Z</option>
+        <option value="categoria">categoria</option>
+      </select>
+      <button type="button" id="fav-toggle" class="chip-btn" aria-pressed="false">★ favoritos</button>
+      <button type="button" id="view-toggle" class="chip-btn" aria-pressed="false">☰ lista</button>
     </div>
     <p id="count" class="count"></p>
     <div id="grid" class="grid"></div>
-    <p id="empty" class="empty" hidden>nenhum projeto encontrado. tente outra busca.</p>
+    <p id="empty" class="empty" hidden>nenhum projeto encontrado. tente outra busca ou limpe os filtros.</p>
   </section>
 
-  <section id="sobre">
+  <section id="sobre" class="reveal">
     <h2><span class="accent">&gt;</span> sobre</h2>
     <div class="panel">
-      <p>Sou Iran Vilacas, de Rio das Ostras/RJ, estudante de Sistemas de Informação (Estácio, 2023–2026). Trabalho com Java/Spring, C#/.NET, Python, SQL e React, e construo projetos públicos com testes para mostrar na prática: APIs, automação, cibersegurança defensiva, sistemas financeiros simulados, apps mobile e games.</p>
+      <p>Sou Iran Vilacas, de Rio das Ostras/RJ, estudante de Sistemas de Informação (Estácio, 2023–2026). Trabalho com Java/Spring, C#/.NET, Python, SQL e React, e construo projetos públicos com testes para mostrar na prática: APIs, automação, cibersegurança defensiva, sistemas financeiros simulados, marketplace com afiliados, apps mobile e games.</p>
       <p>Formação complementar Alura em Java/Spring, microsserviços com RabbitMQ/Kafka, inteligência artificial e cibersegurança. Bootcamp Microsoft de certificação AI-103 em andamento.</p>
-      <ul class="skills">
-        <li>Java / Spring Boot</li><li>C# / .NET</li><li>Python</li><li>SQL</li>
-        <li>React / TypeScript</li><li>Angular</li><li>React Native / Expo</li>
-        <li>Kafka / RabbitMQ</li><li>Docker / CI</li><li>Cibersegurança defensiva</li>
+      <p class="muted">clique numa skill para filtrar os projetos:</p>
+      <ul class="skills" id="skills">
+        <li><button type="button" data-skill="Java">Java / Spring Boot</button></li>
+        <li><button type="button" data-skill=".NET">C# / .NET</button></li>
+        <li><button type="button" data-skill="Python">Python</button></li>
+        <li><button type="button" data-skill="SQL">SQL</button></li>
+        <li><button type="button" data-skill="React">React / TypeScript</button></li>
+        <li><button type="button" data-skill="Angular">Angular</button></li>
+        <li><button type="button" data-skill="Expo">React Native / Expo</button></li>
+        <li><button type="button" data-skill="Kafka">Kafka / RabbitMQ</button></li>
+        <li><button type="button" data-skill="seguranca">Cibersegurança defensiva</button></li>
+        <li><button type="button" data-skill="games">Games</button></li>
       </ul>
+      <ol class="timeline">
+        <li><b>2023–2026</b><span>Graduação em Sistemas de Informação — Estácio</span></li>
+        <li><b>Alura</b><span>Java/Spring, microsserviços, IA e cibersegurança</span></li>
+        <li><b>AI-103</b><span>Bootcamp Microsoft de certificação em andamento</span></li>
+        <li><b>agora</b><span>Projetos públicos com testes e busca de oportunidade júnior</span></li>
+      </ol>
     </div>
   </section>
 
-  <section id="contato">
+  <section id="contato" class="reveal">
     <h2><span class="accent">&gt;</span> contato</h2>
-    <div class="panel">
+    <div class="panel contact">
       <p>Busco oportunidade júnior em desenvolvimento de sistemas, com disponibilidade imediata, em qualquer lugar do Brasil (remoto, híbrido ou presencial).</p>
-      <p>
-        <a href="https://github.com/IranVilacas" target="_blank" rel="noopener noreferrer">github.com/IranVilacas</a> ·
-        <a href="https://www.linkedin.com/in/iran-vilacas-0ba99320a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/IranVilacas" target="_blank" rel="noopener noreferrer">github.com/IranVilacas ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/iran-vilacas-0ba99320a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="btn" id="copy-site" type="button">copiar link deste site</button>
+      </div>
     </div>
   </section>
 </main>
+
 <footer><p>$ exit — feito com HTML, CSS e JavaScript puros. Design original.</p></footer>
+<button id="to-top" type="button" aria-label="Voltar ao topo">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="src/projects.js"></script>
 <script src="src/app.js"></script>
 </body>

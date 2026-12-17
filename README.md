@@ -4,13 +4,15 @@
 
 > Design, textos e código próprios. Não copia marca, layout, textos ou conteúdo de nenhum site de terceiros e não contém material vazado ou pirata — só projetos públicos do autor.
 
-## O que tem
+## O que tem (v2.0)
 
-- Hero estilo terminal com efeito de digitação e estatísticas calculadas dos dados
-- **Terminal interativo**: digite `help`, `sobre`, `projetos`, `seguranca`, `games`, `contato`, `github`, `clear`
-- Grade de projetos com **filtro por categoria** (segurança, backend, fullstack, mobile, games, dados) e **busca** por nome/stack
-- Seções sobre e contato, com links para GitHub e LinkedIn
-- Responsivo, acessível (foco visível, `prefers-reduced-motion`) e com escape de HTML nos dados
+- Hero estilo terminal com **chuva matrix** em canvas, título com efeito **glitch**, brilho que segue o mouse, efeito de digitação e contadores animados
+- **4 temas de cor** (verde, ciano, magenta, âmbar) salvos no navegador, relógio ao vivo e barra de progresso de leitura
+- **Destaque rotativo** de projetos com setas, pontos clicáveis e pausa ao passar o mouse
+- **Terminal interativo** com histórico (↑/↓), autocompletar (Tab), botões de comando rápido e comandos `help`, `sobre`, `projetos`, `seguranca`, `games`, `destaque`, `aleatorio`, `favoritos`, `skills`, `tema`, `data`, `contato`, `github`, `linkedin`, `peste`, `clear`
+- Grade de projetos com **filtro por categoria, busca, ordenação, visão grade/lista, favoritos ★ salvos, copiar link, tags clicáveis e inclinação 3D** nos cards
+- Skills clicáveis que filtram os projetos, linha do tempo, botão de projeto aleatório e copiar link do site
+- Responsivo, acessível (foco visível, `prefers-reduced-motion` desliga animações) e com escape de HTML nos dados
 
 ## Como rodar
 
@@ -48,6 +50,6 @@ docs/               guia de entrevista
 
 # English
 
-Peste Negra — original terminal/cyberpunk-style personal portfolio by Iran Vilacas (Junior Software Analyst, Information Systems). Pure HTML/CSS/JS, no dependencies: typing effect, interactive in-browser terminal (`help`, `projetos`, `seguranca`, `games`, `contato`), project grid with category filters and search, automated tests (`npm test`). All design, text and code are original; it only links to the author's public projects.
+Peste Negra — original terminal/cyberpunk-style personal portfolio by Iran Vilacas (Junior Software Analyst, Information Systems). Pure HTML/CSS/JS, no dependencies: matrix rain, glitch title, 4 color themes, rotating project spotlight, interactive terminal with history/autocomplete, favorites, sorting and 3D-tilt project cards, automated tests (`npm test`). All design, text and code are original; it only links to the author's public projects.
 
 GitHub: https://github.com/IranVilacas · LinkedIn: https://www.linkedin.com/in/iran-vilacas-0ba99320a/
