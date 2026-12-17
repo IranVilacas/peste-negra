@@ -86,7 +86,7 @@
   // Glitch title
   const title = $("title");
   title.addEventListener("click", () => {
-    title.classList.add("burst"); toast("⚡ glitch ativado — PESTE_NEGRA v2.0");
+    title.classList.add("burst"); toast("⚡ glitch ativado — PESTE_NEGRA v2.1");
     setTimeout(() => title.classList.remove("burst"), 900);
   });
 
@@ -284,13 +284,14 @@
     out.appendChild(div);
     out.scrollTop = out.scrollHeight;
   }
-  print("bem-vindo à Peste Negra v2.0, terminal do portfólio de Iran Vilacas. digite 'help'.");
+  print("bem-vindo à Peste Negra v2.1, terminal do portfólio de Iran Vilacas. digite 'help'.");
   const commands = {
-    help: () => "comandos: help · sobre · projetos · seguranca · games · destaque · aleatorio · favoritos · skills · tema <verde|ciano|magenta|ambar> · data · contato · github · linkedin · peste · clear",
+    help: () => "comandos: help · sobre · projetos · seguranca · games · rpg · destaque · aleatorio · favoritos · skills · tema <verde|ciano|magenta|ambar> · data · contato · github · linkedin · peste · clear",
     sobre: () => "Iran Vilacas — Analista de Desenvolvimento Jr., Sistemas de Informação (Estácio 2023–2026), Rio das Ostras/RJ.",
     projetos: () => PROJECTS.map(p => "- " + p.name).join("\n"),
     seguranca: () => filterProjects("seguranca", "").map(p => "- " + p.name).join("\n"),
     games: () => filterProjects("games", "").map(p => "- " + p.name).join("\n"),
+    rpg: () => { document.getElementById("rpg").scrollIntoView({behavior:"smooth"}); return "🎮 Crônicas da Peste Negra: explore, lute por turno e derrote o chefe!"; },
     destaque: () => { showSpot(spotIdx + 1); spotAuto(); return "destaque agora: " + featured[spotIdx].name; },
     aleatorio: () => "🎲 " + randomProject().name,
     favoritos: () => favorites.size ? PROJECTS.filter(p => favorites.has(p.url)).map(p => "★ " + p.name).join("\n") : "nenhum favorito ainda — toque na ☆ de um projeto.",
@@ -300,7 +301,7 @@
     contato: () => "GitHub: github.com/IranVilacas · LinkedIn: linkedin.com/in/iran-vilacas-0ba99320a",
     github: () => { window.open("https://github.com/IranVilacas", "_blank", "noopener"); return "abrindo github.com/IranVilacas ..."; },
     linkedin: () => { window.open("https://www.linkedin.com/in/iran-vilacas-0ba99320a/", "_blank", "noopener"); return "abrindo LinkedIn ..."; },
-    peste: () => { title.classList.add("burst"); setTimeout(() => title.classList.remove("burst"), 1200); return "⚡ PESTE_NEGRA v2.0 — glitch ativado."; },
+    peste: () => { title.classList.add("burst"); setTimeout(() => title.classList.remove("burst"), 1200); return "⚡ PESTE_NEGRA v2.1 — glitch ativado."; },
     clear: () => { out.innerHTML = ""; return ""; }
   };
   const history = []; let histIdx = -1;
@@ -324,7 +325,7 @@
       if (match) input.value = match;
     }
   });
-  const chips = ["help", "destaque", "aleatorio", "seguranca", "games", "tema magenta", "favoritos", "contato"];
+  const chips = ["help", "destaque", "aleatorio", "seguranca", "games", "rpg", "tema magenta", "favoritos", "contato"];
   $("term-chips").innerHTML = chips.map(c => `<button type="button" data-cmd="${c}">$ ${c}</button>`).join("");
   $("term-chips").addEventListener("click", e => {
     const b = e.target.closest("button[data-cmd]"); if (b) run(b.dataset.cmd);

@@ -1,11 +1,11 @@
 {
-  "description": "Peste Negra v2.0 — portfólio interativo original estilo terminal/cyberpunk de Iran Vilacas — HTML, CSS e JavaScript puros.",
+  "description": "Peste Negra v2.1 — portfólio interativo original estilo terminal/cyberpunk de Iran Vilacas, com RPG jogável no navegador — HTML, CSS e JavaScript puros.",
   "license": "MIT",
   "name": "iran-terminal-portfolio",
   "private": true,
   "scripts": {
-    "check": "node --check src/projects.js && node --check src/app.js && node --check tests/portfolio.test.js",
+    "check": "node --check src/projects.js && node --check src/app.js && node --check src/rpg.js && node --check tests/portfolio.test.js && node --check tests/rpg.test.js",
     "test": "node --test tests/*.test.js"
   },
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

@@ -122,3 +122,27 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;border-top:1px sol
 @media(max-width:720px){.spotlight{grid-template-columns:1fr}.spot-art{min-height:120px}#spot-icon{font-size:3.5rem}.topbar-title{display:none}.status{margin-right:0}}
 @media(max-width:640px){#search{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}#matrix,.glow{display:none}}
+/* RPG jogável */
+.rpg-panel{border-color:var(--magenta);box-shadow:0 0 24px color-mix(in srgb,var(--magenta) 22%,transparent)}
+.rpg-classes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.rpg-classes button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:.5rem .8rem;cursor:pointer}
+.rpg-classes button.active{border-color:var(--green);color:var(--green);box-shadow:0 0 12px var(--glow)}
+.rpg-layout{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:1rem;align-items:start}
+#rpg-canvas{width:100%;height:auto;border:1px solid var(--green);border-radius:10px;background:#07130c;box-shadow:0 0 20px var(--glow)}
+.rpg-hero{font-weight:700;color:var(--cyan);margin:.1rem 0 .6rem}
+.rpg-bar-row{display:flex;align-items:center;gap:.6rem;margin:.3rem 0;font-size:.85rem}
+.rpg-bar-row span{min-width:92px;color:var(--muted)}
+.rpg-bar{flex:1;height:12px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#0008}
+.rpg-bar i{display:block;height:100%;width:100%;transition:width .35s}
+.rpg-bar .hp{background:linear-gradient(90deg,#ff2e88,#ff7a59)}
+.rpg-bar .mp{background:linear-gradient(90deg,#22d3ee,#818cf8)}
+.rpg-bar .xp{background:linear-gradient(90deg,#33ff88,#ffd166)}
+#rpg-stats{color:var(--text)}
+.rpg-quest{color:#ffd166;border:1px dashed color-mix(in srgb,#ffd166 55%,transparent);border-radius:8px;padding:.5rem .7rem}
+.rpg-log{border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;min-height:9em;max-height:13em;overflow:auto;color:var(--muted);font-size:.88rem;background:#0006}
+.rpg-controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.rpg-dpad{display:grid;grid-template-columns:repeat(3,52px);gap:.35rem}
+.rpg-dpad button{height:48px;font-size:1.2rem;background:transparent;border:1px solid var(--green);border-radius:8px;cursor:pointer}
+.rpg-dpad button:active{background:color-mix(in srgb,var(--green) 25%,transparent)}
+.rpg-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+@media(max-width:820px){.rpg-layout{grid-template-columns:1fr}}

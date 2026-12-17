@@ -20,7 +20,7 @@
   <span class="topbar-title">peste-negra@portfolio: ~/projetos</span>
   <span class="status"><span class="pulse" aria-hidden="true"></span> online · <span id="clock">--:--:--</span></span>
   <nav aria-label="Navegação principal">
-    <a href="#destaque">destaque</a><a href="#projetos">projetos</a><a href="#sobre">sobre</a><a href="#contato">contato</a>
+    <a href="#destaque">destaque</a><a href="#rpg">rpg 🎮</a><a href="#projetos">projetos</a><a href="#sobre">sobre</a><a href="#contato">contato</a>
     <a href="https://github.com/IranVilacas" target="_blank" rel="noopener noreferrer">github ↗</a>
   </nav>
   <div class="themes" role="group" aria-label="Tema de cor">
@@ -33,13 +33,14 @@
 
 <main>
   <section class="hero reveal in">
-    <p class="prompt">$ whoami <span class="badge">v2.0 · interativo</span></p>
+    <p class="prompt">$ whoami <span class="badge">v2.1 · com RPG jogável 🎮</span></p>
     <h1 class="glitch" id="title" data-text="PESTE_NEGRA" title="Clique para um efeito glitch">PESTE<span class="accent">_</span>NEGRA</h1>
     <p class="role">Portfólio de Iran Vilacas · Analista de Desenvolvimento Jr. · Sistemas de Informação</p>
     <p class="typed-line"><span id="typed"></span><span class="cursor">▊</span></p>
     <div class="hero-stats" id="hero-stats"></div>
     <div class="hero-actions">
       <a class="btn primary" href="#projetos">./ver_projetos</a>
+      <a class="btn" href="#rpg">./jogar_rpg 🎮</a>
       <button class="btn" id="random-btn" type="button">./projeto_aleatorio 🎲</button>
       <a class="btn" href="https://www.linkedin.com/in/iran-vilacas-0ba99320a/" target="_blank" rel="noopener noreferrer">./linkedin</a>
     </div>
@@ -64,6 +65,50 @@
         <div class="spot-dots" id="spot-dots" role="group" aria-label="Escolher destaque"></div>
         <button type="button" id="spot-next" aria-label="Próximo destaque">▶</button>
       </div>
+    </div>
+  </section>
+
+  <section id="rpg" class="reveal" aria-label="RPG jogável Crônicas da Peste Negra">
+    <h2><span class="accent">&gt;</span> rpg_jogavel — Crônicas da Peste Negra 🎮</h2>
+    <div class="panel rpg-panel">
+      <p>Explore o mapa, lute por turno, suba de nível e derrote o <b>Senhor da Peste Negra</b>. Use as <b>setas/WASD</b> ou os botões. O progresso salva no navegador.</p>
+      <div class="rpg-classes" role="group" aria-label="Escolher classe (começa novo jogo)">
+        <button type="button" data-rpg-class="cavaleiro">🛡️ Cavaleiro do Eclipse</button>
+        <button type="button" data-rpg-class="maga">🔮 Maga das Cinzas</button>
+        <button type="button" data-rpg-class="ladino">🗡️ Ladino da Névoa</button>
+      </div>
+      <div class="rpg-layout">
+        <canvas id="rpg-canvas" width="560" height="400" aria-label="Mapa do RPG"></canvas>
+        <div class="rpg-side">
+          <p id="rpg-hero" class="rpg-hero"></p>
+          <div class="rpg-bar-row"><span id="rpg-hp-text"></span><div class="rpg-bar"><i id="rpg-hp-bar" class="hp"></i></div></div>
+          <div class="rpg-bar-row"><span id="rpg-mp-text"></span><div class="rpg-bar"><i id="rpg-mp-bar" class="mp"></i></div></div>
+          <div class="rpg-bar-row"><span id="rpg-xp-text"></span><div class="rpg-bar"><i id="rpg-xp-bar" class="xp"></i></div></div>
+          <p id="rpg-stats"></p>
+          <p id="rpg-quest" class="rpg-quest"></p>
+          <div id="rpg-log" class="rpg-log" aria-live="polite"></div>
+        </div>
+      </div>
+      <div id="rpg-explore" class="rpg-controls">
+        <div class="rpg-dpad" role="group" aria-label="Mover">
+          <span></span><button type="button" data-rpg-move="0,-1" aria-label="Mover para cima">⬆️</button><span></span>
+          <button type="button" data-rpg-move="-1,0" aria-label="Mover para esquerda">⬅️</button>
+          <button type="button" data-rpg-move="0,1" aria-label="Mover para baixo">⬇️</button>
+          <button type="button" data-rpg-move="1,0" aria-label="Mover para direita">➡️</button>
+        </div>
+        <div class="rpg-actions">
+          <button type="button" id="rpg-buy" class="btn">🧪 Comprar poção (15🪙, na vila)</button>
+          <button type="button" id="rpg-rest" class="btn">🛏️ Descansar (10🪙, na vila)</button>
+          <button type="button" id="rpg-reset" class="btn">↺ Novo jogo</button>
+        </div>
+      </div>
+      <div id="rpg-battle" class="rpg-controls" hidden>
+        <button type="button" class="btn primary" data-rpg-action="attack">⚔️ Atacar</button>
+        <button type="button" class="btn" id="rpg-skill-btn" data-rpg-action="skill">✨ Habilidade</button>
+        <button type="button" class="btn" data-rpg-action="potion">🧪 Poção</button>
+        <button type="button" class="btn" data-rpg-action="flee">🏃 Fugir</button>
+      </div>
+      <button type="button" id="rpg-new" class="btn primary" hidden>↺ Jogar de novo</button>
     </div>
   </section>
 
@@ -140,5 +185,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="src/projects.js"></script>
 <script src="src/app.js"></script>
+<script src="src/rpg.js"></script>
 </body>
 </html>
