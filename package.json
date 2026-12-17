@@ -1,0 +1,1 @@
+{"description":"Peste Negra — portfólio original estilo terminal/cyberpunk de Iran Vilacas — HTML, CSS e JavaScript puros.","license":"MIT","name":"iran-terminal-portfolio","private":true,"scripts":{"check":"node --check src/projects.js && node --check src/app.js && node --check tests/portfolio.test.js","test":"node --test tests/*.test.js"},"version":"1.0.0"}

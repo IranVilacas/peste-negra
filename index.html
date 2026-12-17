@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peste Negra — Portfólio de Iran Vilacas</title>
+<meta name="description" content="Peste Negra, portfólio de Iran Vilacas, Analista de Desenvolvimento Jr.: Java/Spring, C#/.NET, Python, SQL, React, cibersegurança defensiva e games.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<header class="topbar">
+  <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+  <span class="topbar-title">peste-negra@portfolio: ~/projetos</span>
+  <nav>
+    <a href="#projetos">projetos</a><a href="#sobre">sobre</a><a href="#contato">contato</a>
+    <a href="https://github.com/IranVilacas" target="_blank" rel="noopener noreferrer">github ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="prompt">$ whoami</p>
+    <h1>PESTE<span class="accent">_</span>NEGRA</h1>
+    <p class="role">Portfólio de Iran Vilacas · Analista de Desenvolvimento Jr. · Sistemas de Informação</p>
+    <p class="typed-line"><span id="typed"></span><span class="cursor">▊</span></p>
+    <div class="hero-stats" id="hero-stats"></div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#projetos">./ver_projetos</a>
+      <a class="btn" href="https://www.linkedin.com/in/iran-vilacas-0ba99320a/" target="_blank" rel="noopener noreferrer">./linkedin</a>
+    </div>
+  </section>
+
+  <section class="terminal" aria-label="Terminal interativo">
+    <p class="prompt">$ terminal interativo — digite <b>help</b></p>
+    <div id="term-out" class="term-out"></div>
+    <form id="term-form" class="term-form">
+      <label for="term-input">peste-negra:~$</label>
+      <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="help">
+    </form>
+  </section>
+
+  <section id="projetos">
+    <h2><span class="accent">&gt;</span> projetos</h2>
+    <div class="controls">
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
+      <input id="search" type="search" placeholder="buscar projeto, stack..." aria-label="Buscar projeto">
+    </div>
+    <p id="count" class="count"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>nenhum projeto encontrado. tente outra busca.</p>
+  </section>
+
+  <section id="sobre">
+    <h2><span class="accent">&gt;</span> sobre</h2>
+    <div class="panel">
+      <p>Sou Iran Vilacas, de Rio das Ostras/RJ, estudante de Sistemas de Informação (Estácio, 2023–2026). Trabalho com Java/Spring, C#/.NET, Python, SQL e React, e construo projetos públicos com testes para mostrar na prática: APIs, automação, cibersegurança defensiva, sistemas financeiros simulados, apps mobile e games.</p>
+      <p>Formação complementar Alura em Java/Spring, microsserviços com RabbitMQ/Kafka, inteligência artificial e cibersegurança. Bootcamp Microsoft de certificação AI-103 em andamento.</p>
+      <ul class="skills">
+        <li>Java / Spring Boot</li><li>C# / .NET</li><li>Python</li><li>SQL</li>
+        <li>React / TypeScript</li><li>Angular</li><li>React Native / Expo</li>
+        <li>Kafka / RabbitMQ</li><li>Docker / CI</li><li>Cibersegurança defensiva</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contato">
+    <h2><span class="accent">&gt;</span> contato</h2>
+    <div class="panel">
+      <p>Busco oportunidade júnior em desenvolvimento de sistemas, com disponibilidade imediata, em qualquer lugar do Brasil (remoto, híbrido ou presencial).</p>
+      <p>
+        <a href="https://github.com/IranVilacas" target="_blank" rel="noopener noreferrer">github.com/IranVilacas</a> ·
+        <a href="https://www.linkedin.com/in/iran-vilacas-0ba99320a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </p>
+    </div>
+  </section>
+</main>
+<footer><p>$ exit — feito com HTML, CSS e JavaScript puros. Design original.</p></footer>
+<script src="src/projects.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
