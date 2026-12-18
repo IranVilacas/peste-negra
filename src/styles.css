@@ -252,3 +252,9 @@ img{max-width:100%}
   #rpg .rpg-panel{padding:.7rem}
   .rpg-actions .btn{flex:1 1 calc(50% - .5rem);text-align:center}
 }
+
+/* foto do autor na seção sobre */
+.sobre-autor{float:right;width:min(300px,100%);margin:0 0 .8rem 1rem}
+.sobre-autor img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid rgba(51,255,136,.35)}
+.sobre-autor figcaption{font-size:.78rem;opacity:.75;margin-top:.35rem;text-align:center}
+@media(max-width:640px){.sobre-autor{float:none;margin:0 auto .9rem}}
