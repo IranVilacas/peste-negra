@@ -55,3 +55,14 @@ docs/               guia de entrevista
 Peste Negra — original terminal/cyberpunk-style personal portfolio by Iran Vilacas (Junior Software Analyst, Information Systems). Pure HTML/CSS/JS, no dependencies: matrix rain, glitch title, 4 color themes, rotating project spotlight, a playable in-browser RPG (exploration map, 3 classes, turn-based battles, levels, shop and a final boss, with local save), interactive terminal with history/autocomplete, favorites, sorting and 3D-tilt project cards, automated tests (`npm test`). All design, text and code are original; it only links to the author's public projects.
 
 GitHub: https://github.com/IranVilacas · LinkedIn: https://www.linkedin.com/in/iran-vilacas-0ba99320a/
+
+---
+<!-- marca-iran-vilacas -->
+### ✦ Marca do autor
+
+<p align="center"><img src="https://raw.githubusercontent.com/IranVilacas/IranVilacas/main/assets/marca-iran.jpg" alt="Marca de Iran Vilacas" width="420"></p>
+
+**Iran Vilacas** — Analista de Desenvolvimento Jr. | Sistemas de Informação  
+[GitHub](https://github.com/IranVilacas) · [LinkedIn](https://www.linkedin.com/in/iran-vilacas-0ba99320a/) · Rio das Ostras/RJ, Brasil
+
+> Construído com curiosidade, código e persistência. — **Iran Vilacas**
