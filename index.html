@@ -156,7 +156,7 @@
   <section id="rpg" class="reveal" aria-label="RPG jogável Crônicas de Iran Vilacas">
     <h2><span class="accent">&gt;</span> rpg_jogavel — Crônicas de Iran Vilacas 🎮</h2>
     <div class="panel rpg-panel">
-      <p>Explore o mapa, lute por turno, suba de nível e derrote o <b>Senhor da Névoa</b>. Use as <b>setas/WASD</b> ou os botões. O progresso salva no navegador.</p>
+      <p>Uma história gótica em capítulos na Vila de Brumalta: explore o mapa com <b>setas/WASD</b> ou botões, lute por turno e derrote o <b>Senhor da Névoa</b>. Cartas de oportunidade surgem pelo caminho — cada escolha testa suas qualidades (<b>Vigilância, Persuasão, Força e Sombra</b>) e pode aumentar ameaças como <b>Ferimentos, Pesadelos, Suspeita e Febre da Névoa</b>. O relógio avança a cada ação: à noite as criaturas ficam mais fortes, o clima muda, o vigor cai — coma, descanse na vila, fale com a anciã, o ferreiro e a curandeira, e compre poções, comida e equipamentos. Seu diário registra a jornada. O progresso salva no navegador.</p>
       <div class="rpg-classes" role="group" aria-label="Escolher classe (começa novo jogo)">
         <button type="button" data-rpg-class="cavaleiro">🛡️ Cavaleiro do Eclipse</button>
         <button type="button" data-rpg-class="maga">🔮 Maga das Cinzas</button>
@@ -166,12 +166,27 @@
         <canvas id="rpg-canvas" width="560" height="400" aria-label="Mapa do RPG"></canvas>
         <div class="rpg-side">
           <p id="rpg-hero" class="rpg-hero"></p>
+          <p id="rpg-chapter" class="rpg-chapter"></p>
+          <p id="rpg-clock" class="rpg-clock"></p>
           <div class="rpg-bar-row"><span id="rpg-hp-text"></span><div class="rpg-bar"><i id="rpg-hp-bar" class="hp"></i></div></div>
           <div class="rpg-bar-row"><span id="rpg-mp-text"></span><div class="rpg-bar"><i id="rpg-mp-bar" class="mp"></i></div></div>
           <div class="rpg-bar-row"><span id="rpg-xp-text"></span><div class="rpg-bar"><i id="rpg-xp-bar" class="xp"></i></div></div>
+          <div class="rpg-bar-row"><span id="rpg-vigor-text"></span><div class="rpg-bar"><i id="rpg-vigor-bar" class="vigor"></i></div></div>
           <p id="rpg-stats"></p>
+          <p id="rpg-qualities" class="rpg-meta"></p>
+          <p id="rpg-menaces" class="rpg-meta rpg-menaces"></p>
+          <p id="rpg-inventory" class="rpg-meta"></p>
           <p id="rpg-quest" class="rpg-quest"></p>
+          <div id="rpg-storylet" class="rpg-storylet" hidden>
+            <h3 id="rpg-storylet-title"></h3>
+            <p id="rpg-storylet-text"></p>
+            <div id="rpg-storylet-choices" class="rpg-storylet-choices"></div>
+          </div>
           <div id="rpg-log" class="rpg-log" aria-live="polite"></div>
+          <details class="rpg-journal-box">
+            <summary>📓 Diário de Brumalta</summary>
+            <ul id="rpg-journal"></ul>
+          </details>
         </div>
       </div>
       <div id="rpg-explore" class="rpg-controls">
@@ -183,7 +198,14 @@
         </div>
         <div class="rpg-actions">
           <button type="button" id="rpg-buy" class="btn">🧪 Comprar poção (15🪙, na vila)</button>
+          <button type="button" id="rpg-buy-food" class="btn">🍞 Comprar comida (8🪙, na vila)</button>
+          <button type="button" id="rpg-eat" class="btn">🍽️ Comer (vigor)</button>
+          <button type="button" id="rpg-buy-weapon" class="btn">🗡️ Arma melhor (forja)</button>
+          <button type="button" id="rpg-buy-armor" class="btn">🛡️ Armadura melhor (forja)</button>
           <button type="button" id="rpg-rest" class="btn">🛏️ Descansar (10🪙, na vila)</button>
+          <button type="button" data-rpg-npc="ancia" class="btn">👵 Anciã Marisol</button>
+          <button type="button" data-rpg-npc="ferreiro" class="btn">🔨 Ferreiro Baltazar</button>
+          <button type="button" data-rpg-npc="curandeira" class="btn">🌿 Curandeira Lume</button>
           <button type="button" id="rpg-reset" class="btn">↺ Novo jogo</button>
         </div>
       </div>

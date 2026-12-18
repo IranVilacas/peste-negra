@@ -146,6 +146,20 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;border-top:1px sol
 .rpg-dpad button:active{background:color-mix(in srgb,var(--green) 25%,transparent)}
 .rpg-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 @media(max-width:820px){.rpg-layout{grid-template-columns:1fr}}
+/* RPG v2: capítulos, storylets, qualidades/ameaças, diário */
+.rpg-chapter{color:var(--magenta);font-weight:700;margin:.1rem 0}
+.rpg-clock{color:var(--muted);margin:.1rem 0 .5rem;font-size:.9rem}
+.rpg-bar .vigor{background:linear-gradient(90deg,#f59e0b,#facc15)}
+.rpg-meta{color:var(--muted);font-size:.86rem;margin:.25rem 0}
+.rpg-menaces{color:#fda4af}
+.rpg-storylet{border:1px solid #ffd166;background:linear-gradient(160deg,rgba(255,209,102,.1),rgba(0,0,0,.35));border-radius:10px;padding:.8rem 1rem;margin:.7rem 0;box-shadow:0 0 18px rgba(255,209,102,.18)}
+.rpg-storylet h3{margin:.1rem 0 .4rem;color:#ffd166;font-size:1rem}
+.rpg-storylet p{color:var(--text);margin:.2rem 0 .7rem;line-height:1.5}
+.rpg-storylet-choices{display:flex;flex-direction:column;gap:.45rem}
+.rpg-storylet-choices .btn{text-align:left;white-space:normal}
+.rpg-journal-box{margin-top:.7rem;border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;background:#0006}
+.rpg-journal-box summary{cursor:pointer;color:var(--cyan)}
+.rpg-journal-box ul{margin:.5rem 0 .2rem;padding-left:1.1rem;color:var(--muted);font-size:.86rem;line-height:1.55}
 
 /* ===== v3.0 imersivo: identidade Iran Vilacas ===== */
 body{background:
