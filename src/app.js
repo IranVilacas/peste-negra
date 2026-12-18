@@ -22,13 +22,13 @@
   function setTheme(name, announce) {
     if (!THEMES.includes(name)) return false;
     document.documentElement.dataset.theme = name;
-    try { localStorage.setItem("peste-theme", name); } catch (e) { /* sem storage */ }
+    try { localStorage.setItem("iran-theme", name); } catch (e) { /* sem storage */ }
     document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("active", b.dataset.themeBtn === name));
     if (announce) toast("tema aplicado: " + name);
     return true;
   }
   let savedTheme = "verde";
-  try { savedTheme = localStorage.getItem("peste-theme") || "verde"; } catch (e) { /* sem storage */ }
+  try { savedTheme = localStorage.getItem("iran-theme") || "verde"; } catch (e) { /* sem storage */ }
   setTheme(savedTheme, false);
   document.querySelectorAll("[data-theme-btn]").forEach(b =>
     b.addEventListener("click", () => setTheme(b.dataset.themeBtn, true)));
@@ -42,7 +42,7 @@
   const canvas = $("matrix");
   if (!reduced && canvas.getContext) {
     const ctx = canvas.getContext("2d");
-    const chars = "01<>/\\{}[]#$PESTENEGRA*+=".split("");
+    const chars = "01<>/\\{}[]#$IRANVILACAS*+=".split("");
     let cols = [], raf = null, last = 0;
     function resize() {
       canvas.width = window.innerWidth; canvas.height = window.innerHeight;
@@ -86,7 +86,7 @@
   // Glitch title
   const title = $("title");
   title.addEventListener("click", () => {
-    title.classList.add("burst"); toast("⚡ glitch ativado — PESTE_NEGRA v2.1");
+    title.classList.add("burst"); toast("⚡ glitch ativado — IRAN_VILACAS v3.0");
     setTimeout(() => title.classList.remove("burst"), 900);
   });
 
@@ -165,8 +165,8 @@
 
   // Favorites (persisted)
   let favorites = new Set();
-  try { favorites = new Set(JSON.parse(localStorage.getItem("peste-favs") || "[]")); } catch (e) { favorites = new Set(); }
-  function saveFavs() { try { localStorage.setItem("peste-favs", JSON.stringify([...favorites])); } catch (e) { /* sem storage */ } }
+  try { favorites = new Set(JSON.parse(localStorage.getItem("iran-favs") || "[]")); } catch (e) { favorites = new Set(); }
+  function saveFavs() { try { localStorage.setItem("iran-favs", JSON.stringify([...favorites])); } catch (e) { /* sem storage */ } }
 
   // Filters + grid
   let category = "todos", onlyFavs = false;
@@ -284,14 +284,14 @@
     out.appendChild(div);
     out.scrollTop = out.scrollHeight;
   }
-  print("bem-vindo à Peste Negra v2.1, terminal do portfólio de Iran Vilacas. digite 'help'.");
+  print("bem-vindo ao portfólio de Iran Vilacas v3.0. digite 'help'.");
   const commands = {
-    help: () => "comandos: help · sobre · projetos · seguranca · games · rpg · destaque · aleatorio · favoritos · skills · tema <verde|ciano|magenta|ambar> · data · contato · github · linkedin · peste · clear",
+    help: () => "comandos: help · sobre · projetos · seguranca · games · rpg · destaque · aleatorio · favoritos · skills · tema <verde|ciano|magenta|ambar> · data · contato · github · linkedin · iran · experiencia · tecnologias · codigo · clear",
     sobre: () => "Iran Vilacas — Analista de Desenvolvimento Jr., Sistemas de Informação (Estácio 2023–2026), Rio das Ostras/RJ.",
     projetos: () => PROJECTS.map(p => "- " + p.name).join("\n"),
     seguranca: () => filterProjects("seguranca", "").map(p => "- " + p.name).join("\n"),
     games: () => filterProjects("games", "").map(p => "- " + p.name).join("\n"),
-    rpg: () => { document.getElementById("rpg").scrollIntoView({behavior:"smooth"}); return "🎮 Crônicas da Peste Negra: explore, lute por turno e derrote o chefe!"; },
+    rpg: () => { document.getElementById("rpg").scrollIntoView({behavior:"smooth"}); return "🎮 Crônicas de Iran Vilacas: explore, lute por turno e derrote o Senhor da Névoa!"; },
     destaque: () => { showSpot(spotIdx + 1); spotAuto(); return "destaque agora: " + featured[spotIdx].name; },
     aleatorio: () => "🎲 " + randomProject().name,
     favoritos: () => favorites.size ? PROJECTS.filter(p => favorites.has(p.url)).map(p => "★ " + p.name).join("\n") : "nenhum favorito ainda — toque na ☆ de um projeto.",
@@ -301,12 +301,15 @@
     contato: () => "GitHub: github.com/IranVilacas · LinkedIn: linkedin.com/in/iran-vilacas-0ba99320a",
     github: () => { window.open("https://github.com/IranVilacas", "_blank", "noopener"); return "abrindo github.com/IranVilacas ..."; },
     linkedin: () => { window.open("https://www.linkedin.com/in/iran-vilacas-0ba99320a/", "_blank", "noopener"); return "abrindo LinkedIn ..."; },
-    peste: () => { title.classList.add("burst"); setTimeout(() => title.classList.remove("burst"), 1200); return "⚡ PESTE_NEGRA v2.1 — glitch ativado."; },
+    iran: () => { title.classList.add("burst"); setTimeout(() => title.classList.remove("burst"), 1200); return "⚡ IRAN_VILACAS v3.0 — glitch ativado."; },
+    experiencia: () => { document.getElementById("experiencia").scrollIntoView({behavior:"smooth"}); return "🎓 Estácio 2023–2026 · Alura Java/Spring/microsserviços/IA/segurança · bootcamp Microsoft AI-103 · projetos públicos com testes."; },
+    tecnologias: () => { document.getElementById("tecnologias").scrollIntoView({behavior:"smooth"}); return "⚙️ Java/Spring · C#/.NET · Python · React/TypeScript · Angular · Expo · SQL · Kafka/RabbitMQ · segurança defensiva."; },
+    codigo: () => { document.getElementById("codigo").scrollIntoView({behavior:"smooth"}); return "💻 vitrine de código: github.com/IranVilacas/build-your-own-cs-hub"; },
     clear: () => { out.innerHTML = ""; return ""; }
   };
   const history = []; let histIdx = -1;
   function run(raw) {
-    print("peste-negra:~$ " + raw, "cmd");
+    print("iran-vilacas:~$ " + raw, "cmd");
     if (!raw) return;
     history.unshift(raw); histIdx = -1;
     const [cmd, ...rest] = raw.toLowerCase().split(/\s+/);
@@ -330,4 +333,15 @@
   $("term-chips").addEventListener("click", e => {
     const b = e.target.closest("button[data-cmd]"); if (b) run(b.dataset.cmd);
   });
+
+  // Parallax/tilt leve no logotipo do hero
+  const heroLogo = $("hero-logo");
+  if (heroLogo && !reduced && window.matchMedia("(pointer: fine)").matches) {
+    heroLogo.addEventListener("pointermove", e => {
+      const r = heroLogo.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      heroLogo.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-3px)`;
+    });
+    heroLogo.addEventListener("pointerleave", () => { heroLogo.style.transform = ""; });
+  }
 })();

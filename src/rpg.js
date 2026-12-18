@@ -1,5 +1,5 @@
 "use strict";
-/* Crônicas da Peste Negra — RPG original jogável no navegador.
+/* Crônicas de Iran Vilacas — RPG original jogável no navegador.
    Lógica pura testável no Node + interface DOM (guardada). Sem dependências. */
 
 const RPG_CLASSES = {
@@ -15,7 +15,7 @@ const RPG_ENEMIES = [
   { id: "cultista", name: "Cultista do Véu", icon: "🧙", hp: 30, atk: 10, def: 2, xp: 38, gold: 26, minLevel: 2 },
   { id: "golem", name: "Golem de Cinzas", icon: "🗿", hp: 48, atk: 11, def: 4, xp: 60, gold: 45, minLevel: 3 }
 ];
-const RPG_BOSS = { id: "senhor", name: "Senhor da Peste Negra", icon: "👑", hp: 95, atk: 14, def: 4, xp: 160, gold: 200, minLevel: 3, boss: true };
+const RPG_BOSS = { id: "senhor", name: "Senhor da Névoa", icon: "👑", hp: 95, atk: 14, def: 4, xp: 160, gold: 200, minLevel: 3, boss: true };
 
 /* Mapa 14x10. # parede · T árvore · . chão · V vila · R ruínas · B portão do chefe */
 const RPG_MAP = [
@@ -47,8 +47,8 @@ function createGame(classId) {
     hp: cls.hp, maxHp: cls.hp, mp: cls.mp, maxMp: cls.mp,
     atk: cls.atk, def: cls.def, x: 2, y: 1, kills: 0, crystal: false,
     bossDefeated: false, battle: null, over: false, won: false,
-    log: [`${cls.icon} ${cls.name} chega à Vila de Brumalta. A névoa da Peste Negra cobre as ruínas a leste.`,
-          "Missão: derrote 3 criaturas, pegue o Cristal do Véu nas ruínas (R) e enfrente o Senhor da Peste no portão (B)."]
+    log: [`${cls.icon} ${cls.name} chega à Vila de Brumalta. A névoa do Senhor da Névoa cobre as ruínas a leste.`,
+          "Missão: derrote 3 criaturas, pegue o Cristal do Véu nas ruínas (R) e enfrente o Senhor da Névoa no portão (B)."]
   };
 }
 function say(g, msg) { g.log.push(msg); if (g.log.length > 60) g.log.splice(0, g.log.length - 60); }
@@ -71,7 +71,7 @@ function move(g, dx, dy, rng) {
   const nx = g.x + dx, ny = g.y + dy;
   if (!isWalkable(nx, ny)) { say(g, "🧱 O caminho está bloqueado."); return g; }
   const tile = tileAt(nx, ny);
-  if (tile === "B" && !g.crystal) { say(g, "🔒 O Portão da Peste exige o Cristal do Véu das ruínas (R)."); return g; }
+  if (tile === "B" && !g.crystal) { say(g, "🔒 O Portão da Névoa exige o Cristal do Véu das ruínas (R)."); return g; }
   g.x = nx; g.y = ny;
   if (tile === "V") { say(g, "🏠 Vila de Brumalta: descanse ou compre poções nos botões abaixo."); return g; }
   if (tile === "R" && !g.crystal) {
@@ -112,7 +112,7 @@ function winBattle(g) {
   gainXp(g, e.xp);
   if (e.boss) {
     g.bossDefeated = true; g.won = true; g.over = true;
-    say(g, "🌅 O Senhor da Peste Negra desmorona. A névoa se dissipa sobre Brumalta — você venceu!");
+    say(g, "🌅 O Senhor da Névoa desmorona. A névoa se dissipa sobre Brumalta — você venceu!");
   } else if (g.kills === 3 && !g.crystal) say(g, "🏛️ O selo das ruínas (R) se quebrou. Vá buscar o Cristal do Véu!");
 }
 let _rng = Math.random;
@@ -123,7 +123,7 @@ function battleAction(g, action, rng) {
   if (!g.battle || g.over) return g;
   const cls = RPG_CLASSES[g.classId], e = g.battle.enemy;
   if (action === "flee") {
-    if (e.boss) { say(g, "👑 Não há fuga do Senhor da Peste!"); enemyTurn(g, rng); return g; }
+    if (e.boss) { say(g, "👑 Não há fuga do Senhor da Névoa!"); enemyTurn(g, rng); return g; }
     const chance = g.classId === "ladino" ? 0.85 : 0.6;
     if (rng() < chance) { say(g, "🏃 Você escapou pela névoa."); g.battle = null; }
     else { say(g, "🚫 Fuga falhou!"); enemyTurn(g, rng); }
@@ -172,11 +172,11 @@ function rest(g) {
   return g;
 }
 function questText(g) {
-  if (g.won) return "🌅 Peste Negra derrotada. Brumalta está livre!";
+  if (g.won) return "🌅 Senhor da Névoa derrotado. Brumalta está livre!";
   if (g.bossDefeated) return "Missão concluída.";
   if (!g.crystal && g.kills < 3) return `Missão: derrote criaturas (${g.kills}/3) para abrir as ruínas.`;
   if (!g.crystal) return "Missão: pegue o Cristal do Véu nas ruínas (R).";
-  return "Missão final: entre no portão (B) e derrote o Senhor da Peste Negra.";
+  return "Missão final: entre no portão (B) e derrote o Senhor da Névoa.";
 }
 
 if (typeof module !== "undefined" && module.exports)
@@ -185,7 +185,7 @@ if (typeof module !== "undefined" && module.exports)
 /* ---------------- Interface (navegador) ---------------- */
 if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
-  const SAVE_KEY = "peste-rpg-save";
+  const SAVE_KEY = "iran-rpg-save";
   let game = null;
   try { const raw = localStorage.getItem(SAVE_KEY); if (raw) game = JSON.parse(raw); } catch (e) { /* sem save */ }
   if (!game || !RPG_CLASSES[game.classId]) game = createGame("cavaleiro");
@@ -283,5 +283,5 @@ if (typeof document !== "undefined") {
     setInterval(draw, 900); /* névoa animada */
     render();
   });
-  if (typeof window !== "undefined") window.PesteRPG = { createGame, move, battleAction };
+  if (typeof window !== "undefined") window.IranRPG = { createGame, move, battleAction };
 }

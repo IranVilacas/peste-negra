@@ -1,6 +1,6 @@
-# Guia de entrevista — Peste Negra
+# Guia de entrevista — Portfólio Iran Vilacas
 
-**O que é:** Peste Negra, portfólio pessoal original de Iran Vilacas, em HTML/CSS/JS puros, estética terminal/cyberpunk, com terminal interativo, filtros e busca sobre os dados dos projetos.
+**O que é:** portfólio pessoal original de Iran Vilacas, em HTML/CSS/JS puros, estética terminal/cyberpunk, com terminal interativo, filtros e busca sobre os dados dos projetos.
 
 **Decisões para explicar:**
 - Dados separados em `src/projects.js` com funções puras (`filterProjects`, `stats`) reutilizadas pela página e pelos testes no Node (padrão UMD simples).
