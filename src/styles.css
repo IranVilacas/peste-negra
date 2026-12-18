@@ -195,3 +195,60 @@ body{background:
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:1.4rem}.hero-logo{max-width:560px}}
 @media(max-width:480px){.xp-grid,.tech-grid{grid-template-columns:1fr}.code-block{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.hero-logo{transition:none}}
+
+/* ===== v3.1 correção visual: compacto, sem espaços mortos ===== */
+/* BUG: display:flex/inline-block das classes vencia o atributo hidden,
+   mostrando batalha+exploração e "Jogar de novo" ao mesmo tempo */
+[hidden]{display:none!important}
+section{margin:1.9rem 0}
+h2{margin:.2rem 0 .8rem}
+.hero{padding:2rem 0 1rem}
+main{padding:.5rem 1rem 1rem}
+/* grades nunca estouram a largura em telas estreitas */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.xp-grid,.tech-grid{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.term-form input{min-width:0}
+.controls select{max-width:100%}
+.topbar nav{gap:.7rem}
+img{max-width:100%}
+/* --- RPG compacto --- */
+#rpg .rpg-panel{padding:.85rem}
+#rpg .rpg-panel>p:first-child{margin:.1rem 0 .6rem;font-size:.93rem;line-height:1.5}
+.rpg-classes{margin:.4rem 0 .7rem}
+.rpg-classes button{padding:.4rem .7rem}
+.rpg-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:.85rem}
+#rpg-canvas{aspect-ratio:560/400;display:block}
+.rpg-side{min-width:0}
+.rpg-hero{margin:0 0 .25rem}
+.rpg-clock{margin:0 0 .35rem}
+.rpg-bar-row{margin:.22rem 0}
+.rpg-bar-row span{min-width:84px}
+#rpg-stats{margin:.35rem 0 .1rem}
+.rpg-meta{margin:.15rem 0}
+.rpg-quest{margin:.45rem 0;padding:.4rem .6rem}
+.rpg-storylet{margin:.5rem 0;padding:.65rem .8rem}
+.rpg-log{min-height:6.5em;max-height:9em;padding:.5rem .7rem}
+.rpg-journal-box{margin-top:.5rem;padding:.4rem .7rem}
+.rpg-journal-box ul{max-height:9em;overflow:auto}
+.rpg-controls{margin-top:.75rem;gap:.8rem}
+.rpg-dpad{grid-template-columns:repeat(3,46px)}
+.rpg-dpad button{height:42px}
+.rpg-actions{flex:1;min-width:min(320px,100%)}
+.rpg-actions .btn,.rpg-controls .btn{padding:.45rem .7rem;font-size:.9rem}
+@media(max-width:820px){
+  .rpg-layout{grid-template-columns:1fr}
+  #rpg-canvas{max-width:560px;margin:0 auto}
+  .rpg-log{min-height:5.5em;max-height:8em}
+}
+@media(max-width:640px){
+  .topbar{gap:.4rem;padding:.5rem .7rem}
+  .topbar .dot{display:none}
+  .status{display:none}
+  .topbar nav{gap:.55rem;font-size:.92rem}
+  section{margin:1.5rem 0}
+  .hero{padding:1.4rem 0 .8rem}
+  .spotlight{padding:1rem}
+  .terminal,.panel{padding:.8rem}
+  #rpg .rpg-panel{padding:.7rem}
+  .rpg-actions .btn{flex:1 1 calc(50% - .5rem);text-align:center}
+}
